@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Divisão de Conta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Divisor de Conta</h1>
+        <p class="subtitulo">Calcule rápido quanto cada pessoa deve pagar</p>
+
+        <div class="campo">
+            <label for="valorConta">Valor total da conta (R$)</label>
+            <input type="text" inputmode="decimal" id="valorConta" placeholder="Ex: 150,50">
+        </div>
+
+        <div class="campo">
+            <label for="taxaServico">Taxa de serviço / Gorjeta</label>
+            <select id="taxaServico" onchange="toggleTaxaManual()">
+                <option value="0">Sem taxa (0%)</option>
+                <option value="5">Simples (5%)</option>
+                <option value="8">Reduzida (8%)</option>
+                <option value="10" selected>Padrão (10%)</option>
+                <option value="12">Especial (12%)</option>
+                <option value="15">Excelente (15%)</option>
+                <option value="20">Generosa (20%)</option>
+                <option value="outro">Outra porcentagem...</option>
+            </select>
+        </div>
+
+        <div class="campo" id="campoTaxaManual" style="display: none;">
+            <label for="taxaManual">Digite a taxa (%)</label>
+            <input type="text" inputmode="decimal" id="taxaManual" placeholder="Ex: 7,5">
+        </div>
+
+        <div class="campo">
+            <label for="pessoas">Número de pessoas</label>
+            <input type="number" id="pessoas" value="2" min="1" step="1">
+        </div>
+
+        <div class="botoes">
+            <button type="button" class="btn-calcular" onclick="calcularConta()">Calcular</button>
+            <button type="button" class="btn-limpar" onclick="limparCampos()">Limpar</button>
+        </div>
+
+        <div class="mensagem-erro" id="caixaErro"></div>
+
+        <div class="resultado" id="caixaResultado">
+            <p id="textoGorjeta"></p>
+            <p id="textoTotal"></p>
+            <p class="destaque" id="textoPorPessoa"></p>
+            
+            <div class="acoes-compartilhar">
+                <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar no WhatsApp</button>
+                <button type="button" class="btn-telegram" onclick="enviarTelegram()">Enviar no Telegram</button>
+                <button type="button" class="btn-copiar" id="btnCopiar" onclick="copiarResumo()">Copiar texto</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
