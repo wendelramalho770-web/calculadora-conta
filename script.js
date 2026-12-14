@@ -90,13 +90,15 @@ function abrirLinkExterno(url) {
 
 function enviarWhatsApp() {
     const texto = encodeURIComponent(gerarTextoResumo());
-    abrirLinkExterno(`https://whatsapp.com{texto}`);
+    const linkWhatsApp = "https://whatsapp.com" + texto;
+    abrirLinkExterno(linkWhatsApp);
 }
 
 function enviarTelegram() {
     const texto = encodeURIComponent(gerarTextoResumo());
     const urlSite = encodeURIComponent(window.location.href);
-    abrirLinkExterno(`https://t.me{urlSite}&text=${texto}`);
+    const linkTelegram = "https://t.me" + urlSite + "&text=" + texto;
+    abrirLinkExterno(linkTelegram);
 }
 
 function copiarResumo() {
