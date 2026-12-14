@@ -78,27 +78,23 @@ function gerarTextoResumo() {
     return `*Divisão da Conta (${pessoas} pessoas)*\n${gorjeta}\n${total}\n*${porPessoa}*`;
 }
 
-function abrirLinkExterno(url) {
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-}
+async function compartilharNativo() {
+    const textoFinal = gerarTextoResumo();
 
-function enviarWhatsApp() {
-    const texto = encodeURIComponent(gerarTextoResumo());
-    const linkWhatsApp = "https://whatsapp.com" + texto;
-    abrirLinkExterno(linkWhatsApp);
-}
-
-function enviarTelegram() {
-    const texto = encodeURIComponent(gerarTextoResumo());
-    const urlSite = encodeURIComponent(window.location.href);
-    const linkTelegram = "https://t.me" + urlSite + "&text=" + texto;
-    abrirLinkExterno(linkTelegram);
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: 'Divisão da Conta',
+                text: textoFinal
+            });
+        } catch (erro) {
+            // Usuário fechou a janela de compartilhamento
+        }
+    } else {
+        // Se o navegador do PC não tiver menu nativo, copia automaticamente e avisa
+        copiarResumo();
+        alert('Resumo copiado! Agora é só colar (Ctrl + V) no WhatsApp ou Telegram.');
+    }
 }
 
 function copiarResumo() {
