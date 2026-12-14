@@ -78,14 +78,25 @@ function gerarTextoResumo() {
     return `*Divisão da Conta (${pessoas} pessoas)*\n${gorjeta}\n${total}\n*${porPessoa}*`;
 }
 
+function abrirLinkExterno(url) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
 function enviarWhatsApp() {
     const texto = encodeURIComponent(gerarTextoResumo());
-    window.open(`https://wa.me{texto}`, '_blank');
+    abrirLinkExterno(`https://whatsapp.com{texto}`);
 }
 
 function enviarTelegram() {
     const texto = encodeURIComponent(gerarTextoResumo());
-    window.open(`https://t.me{texto}`, '_blank');
+    const urlSite = encodeURIComponent(window.location.href);
+    abrirLinkExterno(`https://t.me{urlSite}&text=${texto}`);
 }
 
 function copiarResumo() {
